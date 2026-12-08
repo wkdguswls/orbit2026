@@ -28,18 +28,18 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const base = Math.min(W, H * 1.5);
     const inner = base * 0.15;          // 가운데 비워 둔 영역
     const outer = base * 0.36;
-    const count = Math.round(Math.min(6000, (W * H) / 260));
+    const count = Math.round(Math.min(11000, (W * H) / 145));
     particles = Array.from({ length: count }, () => {
       // 가운데 띠에 몰리고 안팎으로 갈수록 성기게
-      const t = (Math.random() + Math.random() + Math.random()) / 3;
-      const r = inner + (outer - inner) * t + (Math.random() - 0.5) * base * 0.04;
+      const t = Math.round(Math.random()*13)/13;
+      const r = inner + (outer - inner) * t + (Math.random() - 0.5) * base * 0.013;
       return {
         r,
         a: Math.random() * Math.PI * 2,
-        w: (0.00004 + Math.random() * 0.00004) * Math.pow(outer / r, 1.5), // 각속도: 안쪽이 더 빠르게
-        squash: 0.8 + Math.random() * 0.05,
-        size: 0.8 + Math.random() * 1.2,
-        alpha: 0.18 + Math.random() * 0.6,
+        w: (0.00009 + Math.random() * 0.00004) * Math.pow(outer / r, 1.5), // 각속도: 안쪽이 더 빠르게
+        squash: 0.75 + Math.random() * 0.08,
+        size: 0.45 + Math.random() * 0.85,
+        alpha: 0.30 + Math.random() * 0.55,
         ox: 0, oy: 0, vx: 0, vy: 0,
         x: 0, y: 0,
       };
@@ -102,7 +102,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
       const x = bx + p.ox, y = by + p.oy;
       const disturbed = Math.min(1, Math.hypot(p.ox, p.oy) / 60);
       ctx.globalAlpha = Math.min(1, p.alpha + disturbed * 0.5);
-      ctx.fillStyle = '#e1e4ea';
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(x, y, p.size, p.size);
     }
     ctx.globalAlpha = 1;
@@ -194,7 +194,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   });
 
   /* PDF 버튼: 드라이브 연결 전이라 이동하지 않고 상태 변화만 */
-  document.getElementById('pdfBtn').addEventListener('click', (e) => e.preventDefault());
+  
 
   if (reduceMotion) return;
   const statement = statementEl;
@@ -216,25 +216,26 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 /* ───────── 4. WORKS ───────── */
 const WORKS = [
-  { id: 'mumchit', name: 'mumchit', cat: 'UIUX Design', contrib: '30%', date: '2026.03~06', size: 'l',
-    imgs: [{ src: 'mumchit-a.jpg' }, { src: 'mumchit-b.jpg' }] },
+  { id: 'mumchit', name: 'Mumchit', cat: 'UIUX Design', contrib: '30%', date: '2026.03~06', size: 'l',
+    imgs: [{ src: 'thumb-mumchit.webp' }] },
   { id: 'compass', name: 'COMPASS', cat: 'UIUX Design', contrib: '25%', date: '2026.08~11', size: 'l', bg: '#d9e5ec',
-    imgs: [{ src: 'compass.jpg', css: 'left:-7.77%;top:-7.63%;width:115.45%;height:115.45%' }] },
+    imgs: [{ src: 'thumb-compass.webp' }] },
   { id: 'poster', name: 'Poster Designs', cat: 'Graphic Design', contrib: '100%', date: '2026.07~12', size: 's',
-    imgs: [{ src: 'poster.jpg' }] },
+    imgs: [{ src: 'thumb-poster.webp' }] },
   { id: 'icon', name: 'Icon Designs', cat: 'Graphic Design', contrib: '100%', date: '2026.04~12', size: 's',
-    imgs: [{ src: 'icon.jpg', css: 'left:0;top:-0.06%;width:200.48%;height:201.92%' }] },
+    imgs: [{ src: 'thumb-icon.webp' }] },
   { id: 'rock', name: 'Back to ROCK', cat: 'Web Design', contrib: '100%', date: '2025.04~06', size: 's',
-    imgs: [{ src: 'rock.png', css: 'inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom' }] },
+    imgs: [{ src: 'thumb-rock.webp' }] },
   { id: 'fitlink', name: 'FIT LINK', cat: 'UIUX Design', contrib: '100%', date: '2026.09~12', size: 'l', bg: '#d9e5ec',
     imgs: [{ src: 'fitlink.jpg' }] },
   { id: 'typo', name: 'Typo Essay', cat: 'Web Design', contrib: '100%', date: '2026.03~06', size: 'l', bg: '#d9e5ec', opacity: 0.94,
-    imgs: [{ src: 'typo.jpg', css: 'left:-0.02%;top:0;width:112.5%;height:100%' }] },
+    imgs: [{ src: 'thumb-typo.webp' }] },
   { id: 'martens', name: 'Dr. Martens Campaign', cat: 'BX Design', contrib: '100%', date: '2026.09~12', size: 'l',
-    imgs: [{ src: 'martens.jpg' }] },
+    imgs: [{ src: 'thumb-martens.webp' }] },
   { id: 'ridi', name: 'RIDI UI Redesign', cat: 'UIUX Design', contrib: '100%', date: '2026.04~06', size: 'l',
-    imgs: [{ src: 'ridi-a.jpg' }, { src: 'ridi-b.jpg', css: 'left:-10.56%;top:-10.7%;width:121.02%;height:121.13%' }] },
+    imgs: [{ src: 'thumb-ridi.webp' }] },
 ];
+const canOpenProject = id => id === "mumchit" || id === "compass";
 const ROWS = [['a', [0, 1]], ['b', [2, 3, 4]], ['c', [5, 6]], ['d', [7, 8]]];
 
 function mediaHTML(w) {
@@ -246,7 +247,7 @@ function mediaHTML(w) {
 }
 function cardHTML(w, i, size = w.size) {
   return `
-    <button class="card card--${size}" data-index="${i}" aria-label="${w.name} 자세히 보기">
+    <button class="card card--${size}" data-index="${i}" ${canOpenProject(w.id) ? `aria-label="${w.name} 자세히 보기"` : `aria-label="${w.name}" aria-disabled="true" tabindex="-1"`}>
       <div class="card__media">${mediaHTML(w)}</div>
       <div class="card__meta">
         <div class="card__left">
@@ -316,7 +317,7 @@ function detailHTML(w) {
   grid.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) { closeDetail(); return; }
     const card = e.target.closest('.card');
-    if (card) openDetail(card);
+    if (card && canOpenProject(WORKS[Number(card.dataset.index)].id)) location.hash = "project/" + WORKS[Number(card.dataset.index)].id;
   });
 
   /* Infinite 보기 — 드래그 보드 */
@@ -367,7 +368,7 @@ function detailHTML(w) {
     board.classList.remove('is-dragging');
     const card = drag.moved < 6 && drag.target.closest && drag.target.closest('.card');
     drag = null;
-    if (card) openModal(Number(card.dataset.index));
+    if (card && canOpenProject(WORKS[Number(card.dataset.index)].id)) location.hash = "project/" + WORKS[Number(card.dataset.index)].id;
     else if (!reduceMotion) raf = requestAnimationFrame(glide);
   };
   board.addEventListener('pointerup', endDrag);
