@@ -40,27 +40,12 @@
 
     <!-- ───────── ABOUT ───────── -->
     <section class="about" id="about">
-      <p class="label">ABOUT *</p>
+      <p class="label">ABOUT °</p>
 
-      <div class="statement" id="statement" role="button" tabindex="0" aria-label="I am finding new my perspective, refining ideas new trajectories — 누르면 작업 이미지가 올라옵니다">
+      <div class="statement" id="statement" role="button" tabindex="0" aria-label="영문과 한글 소개 전환" aria-pressed="false">
         <!-- 피그마: 누르면 작업 이미지들이 아래에서 위로 스르륵 지나감 (Smart Animate 2s, ease-in-out) -->
-        <svg class="about-orbit" viewBox="0 0 1920 930" aria-hidden="true"><ellipse cx="960" cy="465" rx="825" ry="310" transform="rotate(-16 960 465)"/></svg><div class="statement__images" id="statementImages" aria-hidden="true"></div>
-        <div class="statement__line s1" data-drift="-1">
-          <span class="statement__iam trim">I am</span>
-          <span class="statement__big trim">Grounded in</span>
-        </div>
-        <div class="statement__line s2" data-drift="1">
-          <span class="statement__big trim">my perspective,</span>
-        </div>
-        <div class="statement__line s3" data-drift="-1">
-          <span class="statement__big trim">Free to explore</span>
-          <span class="statement__tags">
-            <span class="trim">UIUX</span><span class="trim">Graphic</span><span class="trim">BX</span>
-          </span>
-        </div>
-        <div class="statement__line s4" data-drift="1">
-          <span class="statement__big trim">new trajectories</span>
-        </div>
+        <div class="statement-art"><div class="flip-word"><img class="flip-en" src="assets/statement-en.webp" alt="I am Grounded in my perspective, Free to explore new trajectories"><img class="flip-ko" src="assets/statement-ko.webp" alt="저는 저만의 시선을 하나의 중심으로 삼아, 새로운 디자인 궤적을 자유롭게 그려갑니다" aria-hidden="true"></div></div>
+        <div class="statement__images" id="statementImages" aria-hidden="true"></div>
       </div>
 
       <div class="intro">
@@ -83,7 +68,7 @@
 
       <div class="info">
         <div class="info__block reveal">
-          <h3 class="info__title">PROFILE *</h3>
+          <h3 class="info__title">PROFILE °</h3>
           <dl class="info__profile">
             <dt>Name</dt><dd>장현진</dd>
             <dt>Call</dt><dd>010 - 7XXX - 0XXX</dd>
@@ -94,7 +79,7 @@
         </div>
 
         <div class="info__block reveal">
-          <h3 class="info__title">EDUCATION *</h3>
+          <h3 class="info__title">EDUCATION °</h3>
           <ul class="info__rows info__rows--edu">
             <li><span>2027. 02</span><span>계원예술대학교 디지털미디어디자인과 전문학사 졸업</span></li>
             <li><span>2025. 03</span><span>계원예술대학교 디지털미디어디자인과 입학</span></li>
@@ -103,7 +88,7 @@
         </div>
 
         <div class="info__block reveal">
-          <h3 class="info__title">TOOL*</h3>
+          <h3 class="info__title">TOOL °</h3>
           <ul class="info__tools">
             <li>Figma</li><li>Photoshop</li>
             <li>Illustrator</li><li>After Effect</li>
@@ -113,7 +98,7 @@
         </div>
 
         <div class="info__block reveal">
-          <h3 class="info__title">EXPERIENCE *</h3>
+          <h3 class="info__title">EXPERIENCE °</h3>
           <ul class="info__rows info__rows--exp">
             <li><span>2026. 11</span><span>2026 졸업심사 PT상 수상</span></li>
             <li><span>2026. 09~11</span><span>2026 졸업전시위원회 전시팀 참여</span></li>
@@ -128,7 +113,7 @@
 
     <!-- ───────── WORKS ───────── -->
     <section class="works" id="works">
-      <p class="label">WORKS *</p>
+      <p class="label">WORKS °</p>
       <div class="works__head">
         <h2 class="works__title trim">편하게 스크롤하며 둘러보세요.<br>궁금한 작업은 클릭해보세요!</h2>
         <div class="works__toggle" role="tablist" aria-label="보기 방식">
@@ -159,7 +144,7 @@
         <ul class="contact__links">
           <li><a href="https://www.instagram.com/jhxeon.jin/" target="_blank" rel="noopener">INSTAGRAM <img src="assets/arrow-instagram.svg" alt="" width="11.5195" height="11.5195"></a></li>
           <li><a href="https://www.linkedin.com/in/janghyeonjin/" target="_blank" rel="noopener">LINKEDIN <img src="assets/arrow-link.svg" alt="" width="11.5195" height="11.5195"></a></li>
-          <li><span aria-disabled="true">BEHANCE ↗</span></li>
+          <li><span class="contact__disabled" aria-disabled="true">BEHANCE <img src="assets/arrow-link.svg" alt="" width="11.5195" height="11.5195"></span></li>
         </ul>
         <p class="contact__copy"><span>©</span><span>2026 Portfolio<br>All Right Reserved</span></p>
       </div>

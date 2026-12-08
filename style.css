@@ -520,3 +520,35 @@ ul { list-style: none; }
 .intro__photo{height:auto;aspect-ratio:1638/2048;flex-shrink:0}
 .intro__photo-img{width:100%;height:100%;left:0;top:0;object-fit:contain;object-position:center}
 .card[aria-disabled="true"]{cursor:default}
+
+/* ORBIT v3 — degree labels and bilingual 3D type */
+.label,.info__title,.project-fields h3,.project-preview>span,.project-next>span,.statement,.statement__big,.statement__iam,.statement__tags{font-family:var(--display)}
+.statement__big,.statement__iam{display:inline-block;text-box:normal;perspective:1000px;line-height:1.12}
+.flip-word{display:inline-grid;grid-template-areas:'face';transform-style:preserve-3d;transform:rotateX(0deg);transition:transform .95s cubic-bezier(.25,.7,.18,1);vertical-align:top}
+.flip-en,.flip-ko{grid-area:face;display:block;backface-visibility:hidden;white-space:nowrap;align-self:center;justify-self:start;transform-origin:center}
+.flip-en{transform:rotateX(0deg) translateZ(1px)}
+.flip-ko{transform:rotateX(180deg) translateZ(1px);font-size:.72em;letter-spacing:-.055em}
+.statement.is-korean .flip-word{transform:rotateX(-180deg)}
+.statement__line.s2 .flip-word{transition-delay:75ms}.statement__line.s3 .flip-word{transition-delay:150ms}.statement__line.s4 .flip-word{transition-delay:225ms}
+/* Background canvas remains beneath all images and foreground content. */
+@media(max-width:900px){.statement__big{font-size:10vw}.statement__line.s3{gap:2vw}.statement__tags{font-size:2.5vw}.flip-ko{font-size:.72em}}
+@media(prefers-reduced-motion:reduce){.flip-word{transition:none!important}}
+
+/* ORBIT — exact reference artwork and subtle particle trail */
+.statement{height:auto;aspect-ratio:1917/935;display:block;padding:0;perspective:1200px}
+.statement-art{position:absolute;inset:0;perspective:1200px;z-index:1}
+.statement-art .flip-word{display:grid;width:100%;height:100%;transition:transform 1.05s cubic-bezier(.25,.7,.18,1)}
+.statement-art img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;align-self:center;justify-self:center;backface-visibility:hidden}
+.contact__links a,.contact__links .contact__disabled{display:flex;justify-content:space-between;align-items:center;font-family:var(--body);font-size:max(calc(20 * var(--u)),14px);font-weight:400;line-height:1.3;letter-spacing:-.025em;color:inherit}
+.works__toggle .dot{width:8px;height:8px;min-width:8px;min-height:8px;aspect-ratio:1;flex:0 0 8px;box-sizing:border-box;border-radius:50%}
+.circular-board .card__meta{visibility:hidden;opacity:0;transition:opacity .2s;pointer-events:none}
+.circular-board .card.is-front .card__meta{visibility:visible;opacity:1}
+.circular-board .card__media{position:relative;box-shadow:0 9px 28px 12px #000b,0 0 18px 5px #0009}
+.circular-board .card__media::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,var(--shade,0));pointer-events:none}
+@media(max-width:900px){.statement{height:auto;aspect-ratio:1917/935;padding:0}.contact__links .contact__disabled{max-width:200px}}
+
+/* Final requested refinements */
+.statement-art .flip-word{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-width:0;min-height:0}.statement-art img{max-width:100%;min-width:0;min-height:0;image-rendering:auto}.contact__links a,.contact__links .contact__disabled{font-family:var(--sans);font-weight:400;font-size:max(calc(20 * var(--u)),14px)}
+.works__toggle .dot{width:8px!important;height:8px!important;flex:0 0 8px;aspect-ratio:1;border-radius:50%}
+.circular-board .card__media{box-shadow:0 10px 24px 8px #000d,0 0 30px 12px #0009}.circular-board .card__meta{visibility:hidden;opacity:0}.circular-board .card.is-front .card__meta{visibility:visible;opacity:1}
+.mumchit-logo-swap{position:relative;display:block;width:100%;aspect-ratio:1570/477;overflow:hidden}.mumchit-logo-swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .24s ease}.mumchit-logo-swap .logo-grid{opacity:0}.mumchit-logo-swap:hover .logo-grid,.mumchit-logo-swap:focus-visible .logo-grid,.mumchit-logo-swap.is-grid .logo-grid{opacity:1}.mumchit-logo-swap:hover img:first-child,.mumchit-logo-swap:focus-visible img:first-child,.mumchit-logo-swap.is-grid img:first-child{opacity:0}

@@ -16,6 +16,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   let W, H, dpr, cx, cy, particles = [];
   const mouse = { x: -9999, y: -9999, active: false };
   const ripples = [];
+  let trail=[];
   let running = true;
 
   function build() {
@@ -50,9 +51,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left, y = e.clientY - rect.top;
     const dx = x - mouse.x, dy = y - mouse.y;
-    mouse.x = x; mouse.y = y; mouse.active = true;
+    if(mouse.active && Math.hypot(dx,dy)>3){const steps=Math.min(25,Math.ceil(Math.hypot(dx,dy)/5));for(let k=1;k<=steps;k++){for(let j=0;j<2;j++){trail.push({x:mouse.x+dx*k/steps+(Math.random()-.5)*10,y:mouse.y+dy*k/steps+(Math.random()-.5)*10,life:1,vx:(Math.random()-.5)*.025,vy:(Math.random()-.5)*.025});}}if(trail.length>900)trail.splice(0,trail.length-900);} mouse.x = x; mouse.y = y; mouse.active = true;
     // 움직인 거리만큼 물결을 남긴다
-    if (Math.hypot(dx, dy) > 40 && ripples.length < 6) ripples.push({ x, y, r: 0, life: 1 });
+    if (Math.hypot(dx, dy) > 22 && ripples.length < 12) ripples.push({ x, y, r: 0, life: 1 });
   }
   hero.addEventListener('pointermove', onMove);
   hero.addEventListener('pointerleave', () => { mouse.active = false; mouse.x = mouse.y = -9999; });
@@ -65,7 +66,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     ctx.clearRect(0, 0, W, H);
     const R = Math.min(W, H) * 0.16;            // 마우스 영향 반경
 
-    for (const rp of ripples) { rp.r += dt * 0.55; rp.life -= dt * 0.0011; }
+    for (const rp of ripples) { rp.r += dt * 0.72; rp.life -= dt * 0.00075; }
     for (let i = ripples.length - 1; i >= 0; i--) if (ripples[i].life <= 0) ripples.splice(i, 1);
 
     for (const p of particles) {
@@ -79,7 +80,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
         const d2 = dx * dx + dy * dy;
         if (d2 < R * R) {
           const d = Math.sqrt(d2) || 1;
-          const f = (1 - d / R) * 0.9;
+          const f = (1 - d / R) * 0.48;
           p.vx += (dx / d) * f + (-dy / d) * f * 0.35;   // 바깥 + 살짝 소용돌이
           p.vy += (dy / d) * f + (dx / d) * f * 0.35;
         }
@@ -89,8 +90,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
         const dx = bx - rp.x, dy = by - rp.y;
         const d = Math.hypot(dx, dy) || 1;
         const band = Math.abs(d - rp.r);
-        if (band < 28) {
-          const f = (1 - band / 28) * rp.life * 0.6;
+        if (band < 32) {
+          const f = (1 - band / 32) * rp.life * 0.38;
           p.vx += (dx / d) * f; p.vy += (dy / d) * f;
         }
       }
@@ -101,10 +102,11 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
       const x = bx + p.ox, y = by + p.oy;
       const disturbed = Math.min(1, Math.hypot(p.ox, p.oy) / 60);
-      ctx.globalAlpha = Math.min(1, p.alpha + disturbed * 0.5);
+      ctx.globalAlpha = Math.min(1, p.alpha + disturbed * 0.20);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(x, y, p.size, p.size);
     }
+    for(const p of trail){p.life-=dt/1000;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life>0){ctx.globalAlpha=.28*p.life*p.life;ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,1,1);}}trail=trail.filter(p=>p.life>0);
     ctx.globalAlpha = 1;
   }
 
@@ -188,9 +190,16 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     if (reduceMotion) { setTimeout(done, 300); return; }
     imagesEl.addEventListener('transitionend', done, { once: true });
   }
-  statementEl.addEventListener('click', playStatement);
+  function toggleStatement() {
+    const korean = statementEl.classList.toggle('is-korean');
+    statementEl.setAttribute('aria-pressed', String(korean));
+    statementEl.querySelectorAll('.flip-en').forEach(el => el.setAttribute('aria-hidden', String(korean)));
+    statementEl.querySelectorAll('.flip-ko').forEach(el => el.setAttribute('aria-hidden', String(!korean)));
+    playStatement();
+  }
+  statementEl.addEventListener('click', toggleStatement);
   statementEl.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playStatement(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStatement(); }
   });
 
   /* PDF 버튼: 드라이브 연결 전이라 이동하지 않고 상태 변화만 */
