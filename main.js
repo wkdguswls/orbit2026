@@ -286,13 +286,23 @@ document.getElementById('grid').innerHTML = ROWS.map(([k, idx]) =>
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const mod = (v) => ((v % N) + N) % N;
   const wrap = (v) => { v = mod(v); return v >= N / 2 ? v - N : v; }; // -N/2 ~ N/2 (끝과 처음이 이어진 원형)
-  const worksTop = () => worksEl.getBoundingClientRect().top + window.scrollY;
+  const sectionTop = () => worksEl.getBoundingClientRect().top + window.scrollY;
+  let pinOffset = 0;
+  const worksTop = () => sectionTop() + (isPinned() ? pinOffset : 0);
 
   function layout() {
     worksEl.classList.toggle('is-pinned', isPinned());
     W = ring.offsetWidth || 1; // 가운데 썸네일 폭 (피그마 688)
     scrollLen = isPinned() ? Math.round(N * window.innerHeight * 0.42) : 0; // 한 바퀴(작업 전체) = 고정 구간
     worksEl.style.setProperty('--cg-scroll', `${scrollLen}px`);
+    pinOffset = 0;
+    if (isPinned() && window.innerWidth > 900) {
+      const pin = document.getElementById('worksPin');
+      // Keep the gallery centered while scrolling, without squeezing its surrounding gaps.
+      const galleryTop = cg.getBoundingClientRect().top - pin.getBoundingClientRect().top;
+      pinOffset = Math.max(0, galleryTop - Math.max(0, (window.innerHeight - cg.offsetHeight) / 2));
+    }
+    worksEl.style.setProperty('--cg-pin-offset', `${pinOffset}px`);
   }
   function scrollPosFor(t) { return worksTop() + (t / N) * scrollLen; }
   // t 와 같은 작업 위치(한 바퀴 차이) 가운데 지금 스크롤 위치에서 가장 가까운 곳 (0 ~ N)
@@ -404,7 +414,7 @@ document.getElementById('grid').innerHTML = ROWS.map(([k, idx]) =>
     const keep = active < 0 ? 0 : active;
     cur = target = keep; kick();
     // 전환한 보기의 시작 위치로 (Grid 로 돌아가면 고정·스크롤 제어가 풀리고 일반 스크롤)
-    window.scrollTo({ top: m === 'circular' && isPinned() ? scrollPosFor(keep) : worksTop(), behavior: 'instant' });
+    window.scrollTo({ top: m === 'circular' && isPinned() && keep !== 0 ? scrollPosFor(keep) : sectionTop(), behavior: 'instant' });
     lockUntil = performance.now() + 120;
   }
   buttons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.view)));
