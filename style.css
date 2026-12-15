@@ -329,12 +329,14 @@ ul { list-style: none; }
 .works.is-circular { padding-bottom: 0; }
 .works.is-circular .works__grid { display: none; }
 .cg[hidden] { display: none; } /* Grid 보기에서는 Circular 영역(정보 줄 포함)을 완전히 숨김 */
-.works.is-circular.is-pinned { height: calc(100vh + var(--cg-scroll, 0px)); padding-top: 0; }
+/* Works ↔ Contact 간격 280px (피그마): 고정 화면 맨 아래 여백 48px + 섹션 아래 여백 (280u - 48px) = 작업 설명 끝에서 Contact 선까지 280 */
+.works.is-circular.is-pinned { --pin-pb: 48px; --wk-gap: max(calc(280 * var(--u)), 96px); height: calc(100vh + var(--cg-scroll, 0px) + var(--wk-gap) - var(--pin-pb)); padding-top: 0; padding-bottom: calc(var(--wk-gap) - var(--pin-pb)); } /* 휴대폰에서는 최소 96px */
 .works.is-circular.is-pinned .works__pin {
   position: sticky; top: 0; height: 100vh;
   display: flex; flex-direction: column;
-  padding-top: max(calc(120 * var(--u)), 72px);
+  padding-top: max(calc(120 * var(--u)), 72px); padding-bottom: var(--pin-pb);
 }
+.works.is-circular.is-pinned .cg { justify-content: flex-end; } /* 작업 설명이 고정 화면 아래(여백 48px)에 붙도록 */
 .works.is-circular .works__head { margin-top: calc(48 * var(--u)); }
 .cg {
   /* 피그마 Circular(3868:5431): 가운데 썸네일 688×516, 양옆 한 장씩 비스듬히. 썸네일 폭(--cgw)을 정보 영역과 같이 쓴다 */
