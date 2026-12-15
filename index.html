@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ORBIT — 장현진 포트폴리오</title>
-  <meta name="description" content="현실에서 발견한 소재를 다양한 시각적 경험으로 풀어내는 디자이너 장현진의 포트폴리오">
+  <title>In my ORBIT — 장현진 포트폴리오</title>
+  <meta name="description" content="하나의 대상을 맴돌며 새로운 가능성을 발견하는 디자이너 장현진의 포트폴리오">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="unit.js"></script>
 </head>
 <body>
 
-  <!-- ───────── NAV ───────── -->
+  <!-- ───────── NAV (피그마 Frame 2147224627) ───────── -->
   <header class="nav" id="nav">
     <a href="#home" class="nav__logo">In my ORBIT</a>
     <span class="nav__year">© 2026</span>
@@ -21,64 +25,96 @@
       <a href="#works" data-section="works">WORKS</a>
       <a href="#contact" data-section="contact">CONTACT</a>
     </nav>
-    <button class="nav__w" id="playMode" aria-pressed="false">+ Play Mode</button>
+    <!-- 피그마: 호버하면 점이 채워짐 (프로토타입에 클릭 동작은 없음) -->
+    <span class="nav__lab"><span class="nav__lab-dot"></span>Playful lab</span>
   </header>
 
-  <canvas id="backgroundRipple" aria-hidden="true"></canvas><div id="customCursor" aria-hidden="true"></div><main id="homePage">
-    <!-- ───────── HOME / HERO ───────── -->
+  <main>
+    <!-- ───────── HOME (피그마 image 2241: 1920×1080 이미지 한 장) ───────── -->
     <section class="hero" id="home">
-      <canvas class="hero__canvas" id="orbit" aria-hidden="true"></canvas>
-      <div class="hero__ring" aria-hidden="true"><img src="assets/hero-ring.svg" alt="" width="903" height="571"></div>
-      <div class="hero__title">
-        <h1 class="trim">ORBIT</h1>
-        <p class="hero__keys">
-          <span>Center</span><i></i><span>Orbit</span><i></i><span>Expand</span>
-        </p>
-      </div>
-      <a href="#about" class="hero__scroll">Scroll <img src="assets/arrow-scroll.svg" alt="" width="13.9229" height="13.9229"></a>
+      <img class="hero__img" src="assets/hero.png" alt="ORBIT — Center · Orbit · Expand" width="1920" height="1080">
+      <canvas class="hero__dots" id="heroDots" aria-hidden="true"></canvas>
+      <!-- 피그마 수정: 부제 자리를 가리고 이름 표기 (Jang Hyeonjin) -->
+      <div class="hero__frame"><p class="hero__name">Jang Hyeonjin</p></div>
     </section>
 
     <!-- ───────── ABOUT ───────── -->
     <section class="about" id="about">
       <p class="label">ABOUT °</p>
 
-      <div class="statement" id="statement" role="button" tabindex="0" aria-label="영문과 한글 소개 전환" aria-pressed="false">
-        <!-- 피그마: 누르면 작업 이미지들이 아래에서 위로 스르륵 지나감 (Smart Animate 2s, ease-in-out) -->
-        <div class="statement-art"><div class="flip-word"><img class="flip-en" src="assets/statement-en.webp" alt="I am Grounded in my perspective, Free to explore new trajectories"><img class="flip-ko" src="assets/statement-ko.webp" alt="저는 저만의 시선을 하나의 중심으로 삼아, 새로운 디자인 궤적을 자유롭게 그려갑니다" aria-hidden="true"></div></div>
+      <!-- 피그마 Frame 2147224728: 스크롤해서 화면에 들어오면 작업 이미지가 아래에서 위로 지나가고 한글로 바뀜 (Smart Animate 2s ease-in-out) -->
+      <div class="statement" id="statement" aria-label="I am grounded in my perspective, free to explore new trajectories">
+        <div class="statement__orbitwrap" aria-hidden="true"><div class="statement__orbit">
+          <img src="assets/orbit-line.svg" alt="" width="1613" height="617.384">
+          <span class="statement__planet statement__planet--a"></span><span class="statement__planet statement__planet--b"></span><span class="statement__planet statement__planet--c"></span><span class="statement__planet statement__planet--d"></span><span class="statement__planet statement__planet--e"></span>
+        </div></div>
         <div class="statement__images" id="statementImages" aria-hidden="true"></div>
+        <!-- 영문(Default) / 한글(Variant3) — X축 3D 롤로 전환 -->
+        <div class="statement__line s1 is-shown" data-lang="en" data-row="1">
+          <span class="statement__iam trim">I am</span>
+          <span class="statement__big trim">Grounded in</span>
+        </div>
+        <div class="statement__line s2 is-shown" data-lang="en" data-row="2">
+          <span class="statement__big trim">my perspecitve,</span>
+        </div>
+        <div class="statement__line s3 is-shown" data-lang="en" data-row="3">
+          <span class="statement__big trim">Free to&nbsp; explore</span>
+          <span class="statement__tags">
+            <span class="trim">UIUX</span><span class="trim">Graphic</span><span class="trim">BX</span>
+          </span>
+        </div>
+        <div class="statement__line s4 is-shown" data-lang="en" data-row="4">
+          <span class="statement__big trim">new trajectories</span>
+        </div>
+        <div class="statement__line k1" data-lang="kr" data-row="1" aria-hidden="true">
+          <span class="statement__iam trim">저는</span>
+          <span class="statement__big trim">저만의 시선을</span>
+        </div>
+        <div class="statement__line k2" data-lang="kr" data-row="2" aria-hidden="true">
+          <span class="statement__big trim">하나의 중심으로 삼아,</span>
+        </div>
+        <div class="statement__line k3" data-lang="kr" data-row="3" aria-hidden="true">
+          <span class="statement__big trim">새로운 디자인 궤적을</span>
+          <span class="statement__tags">
+            <span class="trim">UIUX</span><span class="trim">Graphic</span><span class="trim">BX</span>
+          </span>
+        </div>
+        <div class="statement__line k4" data-lang="kr" data-row="4" aria-hidden="true">
+          <span class="statement__big trim">자유롭게 그려갑니다</span>
+        </div>
       </div>
 
       <div class="intro">
-        <div class="intro__text reveal">
+        <div class="intro__text">
           <h2 class="intro__head trim">하나의 대상을 맴돌며<br>새로운 가능성을 발견하는 디자이너</h2>
-          <p class="intro__body">안녕하세요! 익숙한 것에서 새로운 가능성을 발견하는 디자이너 장현진 입니다. 저는 하나의 표현에 머무르지 않고 다양한 디자인을 비교하고 탐색하며, 작은 디테일을 관찰하고 끊임없이 다듬는 과정을 통해 저만의 시각적 언어를 만들어갑니다.</p>
-          <!-- PDF 드라이브 연결 전: 호버·프레스 상태만 동작 -->
-          <a href="https://drive.google.com/drive/u/0/folders/1UFelD9W8qZh-U44pxWkp08SMowd75J4O" target="_blank" rel="noopener" class="pill" id="pdfBtn">Download PDF
+          <p class="intro__body">안녕하세요, 디자이너 장현진입니다. 저는 관심 있는 대상을 깊이 들여다보고, 다양한 표현을 비교하며 반복적으로 다듬는 과정에서 즐거움을 느낍니다. 하나의 중심을 둘러싸고 움직이는 궤도처럼, 저만의 시각을 바탕으로 대상을 여러 관점에서 탐색합니다. 그 과정에서 미처 발견하지 못했던 가능성을 찾아 새로운 시각적 경험으로 풀어냅니다.</p>
+          <a href="https://drive.google.com/drive/u/0/folders/1UFelD9W8qZh-U44pxWkp08SMowd75J4O" target="_blank" rel="noopener" class="pill">Download PDF
             <span class="pill__icon">
               <img class="pill__icon-light" src="assets/arrow-download.svg" alt="" width="17.4043" height="17.4043">
               <img class="pill__icon-dark" src="assets/arrow-download-dark.svg" alt="" width="17.4043" height="17.4043">
             </span>
           </a>
         </div>
-        <figure class="intro__photo reveal" id="photo">
-          <img class="intro__photo-img" src="assets/portrait.webp" alt="장현진 프로필 사진">
-          <img class="intro__photo-dot" src="assets/photo-dot.svg" alt="" width="90.6336" height="90.6336">
+        <figure class="intro__photo" id="photo">
+          <img class="intro__photo-img" src="assets/profile.jpg" alt="장현진 프로필 사진">
+          <img class="intro__photo-blur" src="assets/face-blur.svg" alt="" width="183" height="206">
+          <img class="intro__photo-star" src="assets/star.svg" alt="" width="48.0723" height="50.1703">
         </figure>
       </div>
 
       <div class="info">
-        <div class="info__block reveal">
+        <div class="info__block">
           <h3 class="info__title">PROFILE °</h3>
           <dl class="info__profile">
             <dt>Name</dt><dd>장현진</dd>
-            <dt>Call</dt><dd>010 - 7XXX - 0XXX</dd>
+            <dt>Residency</dt><dd>경기도 화성시</dd>
             <dt>E-Mail</dt><dd>satofeel@naver.com</dd>
             <dt>Link</dt>
-            <dd class="info__links"><a href="https://www.instagram.com/jhxeon.jin/" target="_blank" rel="noopener">INSTAGRAM</a><img src="assets/dot-filled.svg" alt="" width="4" height="4"><a href="https://www.linkedin.com/in/janghyeonjin/" target="_blank" rel="noopener">LINKEDIN</a></dd>
+            <dd class="info__links"><a href="https://www.instagram.com/jhxeon.jin/" target="_blank" rel="noopener">INSTAGRAM</a><img src="assets/dot-filled.svg" alt="" width="4" height="4"><a href="https://www.linkedin.com/in/janghyeonjin/" target="_blank" rel="noopener">LINKDIN</a></dd>
           </dl>
         </div>
 
-        <div class="info__block reveal">
+        <div class="info__block">
           <h3 class="info__title">EDUCATION °</h3>
           <ul class="info__rows info__rows--edu">
             <li><span>2027. 02</span><span>계원예술대학교 디지털미디어디자인과 전문학사 졸업</span></li>
@@ -87,7 +123,7 @@
           </ul>
         </div>
 
-        <div class="info__block reveal">
+        <div class="info__block">
           <h3 class="info__title">TOOL °</h3>
           <ul class="info__tools">
             <li>Figma</li><li>Photoshop</li>
@@ -97,9 +133,10 @@
           </ul>
         </div>
 
-        <div class="info__block reveal">
+        <div class="info__block">
           <h3 class="info__title">EXPERIENCE °</h3>
           <ul class="info__rows info__rows--exp">
+            <li><span>2026. 12</span><span>계원 달란트 창업경진대회 달란트상 수상</span></li>
             <li><span>2026. 11</span><span>2026 졸업심사 PT상 수상</span></li>
             <li><span>2026. 09~11</span><span>2026 졸업전시위원회 전시팀 참여</span></li>
             <li><span>2026. 08~11</span><span>구글 AI 기초 수강 및 자격 취득</span></li>
@@ -113,20 +150,26 @@
 
     <!-- ───────── WORKS ───────── -->
     <section class="works" id="works">
-      <p class="label">WORKS °</p>
-      <div class="works__head">
-        <h2 class="works__title trim">편하게 스크롤하며 둘러보세요.<br>궁금한 작업은 클릭해보세요!</h2>
-        <div class="works__toggle" role="tablist" aria-label="보기 방식">
-          <button role="tab" aria-selected="true" data-view="grid"><span class="dot"></span>Grid</button>
-          <button role="tab" aria-selected="false" data-view="infinite"><span class="dot"></span>Circular</button>
+      <!-- Circular 모드에서는 이 영역이 화면에 고정(sticky)되고, 세로 스크롤이 갤러리 회전으로 바뀐다 -->
+      <div class="works__pin" id="worksPin">
+        <p class="label">WORKS °</p>
+        <div class="works__head">
+          <h2 class="works__title trim">편하게 스크롤하며 둘러보세요.<br>궁금한 작업은 클릭해보세요!</h2>
+          <div class="works__toggle" role="group" aria-label="보기 방식">
+            <button type="button" data-view="circular" aria-pressed="false"><span class="dot"></span>Circular</button>
+            <button type="button" data-view="grid" aria-pressed="true" class="is-selected"><span class="dot"></span>Grid</button>
+          </div>
         </div>
-      </div>
 
-      <div class="works__grid" id="grid"></div>
+        <div class="works__grid" id="grid"></div>
 
-      <div class="works__board" id="board" hidden>
-        <div class="works__plane" id="plane"></div>
-        <p class="works__hint">드래그해서 둘러보세요</p>
+        <!-- Circular: 3D 원형 갤러리 -->
+        <div class="cg" id="circular" hidden>
+          <div class="cg__stage" id="cgStage" tabindex="0" aria-roledescription="원형 갤러리" aria-label="작업 목록 — 좌우로 끌거나 스크롤해서 돌려보세요">
+            <div class="cg__ring" id="cgRing"></div>
+          </div>
+          <div class="cg__info" id="cgInfo" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -143,25 +186,21 @@
       <div class="contact__side">
         <ul class="contact__links">
           <li><a href="https://www.instagram.com/jhxeon.jin/" target="_blank" rel="noopener">INSTAGRAM <img src="assets/arrow-instagram.svg" alt="" width="11.5195" height="11.5195"></a></li>
-          <li><a href="https://www.linkedin.com/in/janghyeonjin/" target="_blank" rel="noopener">LINKEDIN <img src="assets/arrow-link.svg" alt="" width="11.5195" height="11.5195"></a></li>
-          <li><span class="contact__disabled" aria-disabled="true">BEHANCE <img src="assets/arrow-link.svg" alt="" width="11.5195" height="11.5195"></span></li>
+          <li><a href="https://www.linkedin.com/in/janghyeonjin/" target="_blank" rel="noopener">LINKDIN <img src="assets/arrow-link.svg" alt="" width="11.5195" height="11.5195"></a></li>
+          <li><a href="https://www.behance.net/055edddf" target="_blank" rel="noopener">BEHANCE <img src="assets/arrow-link.svg" alt="" width="11.5195" height="11.5195"></a></li>
         </ul>
         <p class="contact__copy"><span>©</span><span>2026 Portfolio<br>All Right Reserved</span></p>
       </div>
     </footer>
   </main>
 
-  <button class="top" id="top" aria-label="맨 위로">
+  <button class="top is-visible" id="top" aria-label="맨 위로">
     <img src="assets/chevron-left.svg" alt="" width="9" height="15">
     <span>TOP</span>
   </button>
 
-  <!-- 작업 상세 (Infinite 보기에서 사용) -->
-  <div class="modal" id="modal" hidden>
-    <div class="modal__backdrop" data-close></div>
-    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
-  </div>
-
-  <div id="projectPage" hidden></div><script src="main.js"></script><script src="upgrade.js?v=5"></script>
+  <script src="fx.js"></script>
+  <script src="main.js"></script>
+  <script src="reveal.js"></script>
 </body>
 </html>

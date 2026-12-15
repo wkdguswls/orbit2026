@@ -1,0 +1,226 @@
+/* =========================================================
+   작업 상세페이지 공통 — 피그마 상세 프레임(1920 기준)을 그대로 옮김
+   모든 값은 피그마 px × --u (화면 폭 1920 = 1)
+   ========================================================= */
+:root {
+  --u: calc(min(100vw, 1920px) / 1920);
+  --bg: #050505;
+  --white: #fafafa;
+  --gray1: #e1e4ea;
+  --gray2: #cdd1da;
+  --gray4: #6b6e7a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body {
+  /* 배경색은 html 에만 — body 에도 칠하면 물결·잔상 레이어(#fx, z -2)를 덮어 버린다 */
+  color: var(--white);
+  font-family: "Pretendard", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; /* 100vw 에 세로 스크롤바 폭이 포함되어 생기는 가로 스크롤 방지 */
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* 페이지 = 피그마 프레임. 높이는 각 페이지에서 --h 로 지정 */
+.page {
+  position: relative;
+  width: calc(1920 * var(--u)); height: calc(var(--h) * var(--u));
+  margin: 0 auto; overflow: hidden;
+}
+.page > * { position: absolute; }
+
+/* ── Header (Frame 2147224627, 1920×80) ── */
+.d-header { left: 0; top: 0; width: 100%; height: calc(80 * var(--u)); background: rgba(5, 5, 5, 0.01); z-index: 2; }
+.d-back {
+  position: absolute; left: calc(60 * var(--u)); top: calc(30 * var(--u));
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-weight: 500; font-size: calc(20 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: #fff;
+}
+.d-back__row { display: flex; align-items: center; height: calc(26.25 * var(--u)); }
+.d-back__chev { width: 0; height: calc(22.5 * var(--u)); overflow: hidden; }
+.d-back__chev img { width: calc(22.5 * var(--u)); height: 100%; }
+.d-back__line { width: calc(1.25 * var(--u)); height: 1px; background: #fff; opacity: 0; }
+/* 피그마 호버(Variant2): 왼쪽 화살표가 나타나고 밑줄이 전체 폭으로 */
+.d-back:hover .d-back__chev { width: calc(22.5 * var(--u)); }
+.d-back:hover .d-back__line { width: 100%; opacity: 1; }
+.d-count {
+  position: absolute; left: calc(520 * var(--u)); top: calc(29.5 * var(--u));
+  font-weight: 500; font-size: calc(16 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: var(--gray2);
+}
+
+/* ── Hero (Frame 2147224739, 30,100 · 1860×900) ── */
+.d-hero { left: calc(30 * var(--u)); top: calc(100 * var(--u)); width: calc(1860 * var(--u)); height: calc(900 * var(--u)); }
+.d-hero img { width: 100%; height: 100%; }
+
+/* ── Info (Frame 2147224753, 60,1060) ── */
+.d-title {
+  left: calc(60 * var(--u)); top: calc(1060 * var(--u));
+  font-weight: 500; font-size: calc(96 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: var(--white);
+  white-space: nowrap;
+}
+.d-info { left: calc(750 * var(--u)); top: calc(1060 * var(--u)); width: calc(1110 * var(--u)); }
+.d-info__head {
+  height: calc(125 * var(--u)); display: flex; align-items: center;
+  font-family: "Paperlogy", sans-serif; font-weight: 500;
+  font-size: calc(40 * var(--u)); line-height: 1.6; letter-spacing: -0.025em; color: var(--white);
+}
+.d-info__body {
+  margin-top: calc(40 * var(--u));
+  display: flex; flex-direction: column; gap: calc(24 * var(--u));
+  font-size: calc(20 * var(--u)); line-height: 1.6; letter-spacing: -0.025em; color: #f2f2f2;
+  overflow-wrap: break-word;
+}
+.d-info__rule { margin-top: calc(140 * var(--u)); height: 1px; background: var(--gray4); }
+.d-meta { margin-top: calc(36 * var(--u)); display: flex; gap: calc(132 * var(--u)); }
+.d-meta__col { display: flex; flex-direction: column; gap: calc(40 * var(--u)); }
+.d-meta__label { font-size: calc(28 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: #b4b8bf; white-space: nowrap; }
+.d-meta__list {
+  display: flex; flex-direction: column; gap: calc(6 * var(--u));
+  font-size: calc(18 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: var(--gray1); white-space: nowrap;
+}
+.d-meta__list--lh15 { line-height: 1.5; }
+
+/* ── Visit Website (Frame 2147224631, 60,1236 · 211×56) ── */
+.d-visit {
+  left: calc(60 * var(--u)); top: calc(1236 * var(--u));
+  height: calc(56 * var(--u));
+  display: flex; align-items: center; gap: calc(4 * var(--u));
+  padding: 0 calc(20 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.5); border-radius: calc(98 * var(--u));
+  font-size: calc(25 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: var(--gray1);
+  white-space: nowrap;
+}
+.d-visit__text { text-decoration: underline; text-underline-position: from-font; }
+.d-visit__icon { position: relative; width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+.d-visit__icon img { position: absolute; left: calc(6.25 * var(--u)); top: calc(6.35 * var(--u)); width: calc(17.404 * var(--u)); height: calc(17.404 * var(--u)); }
+.d-visit__icon .on { display: none; }
+/* 피그마 호버: 프로젝트 색으로 채워지고 글자가 어두워짐 (색은 페이지마다 --accent / --accent-text) */
+.d-visit:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-text, #050505); }
+.d-visit:hover .d-visit__icon .off { display: none; }
+.d-visit:hover .d-visit__icon .on { display: block; }
+
+/* ── Preview ── */
+.d-label {
+  font-family: "Paperlogy", sans-serif; font-weight: 400;
+  font-size: calc(24 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: #fff; white-space: nowrap;
+}
+.d-note { font-size: calc(14 * var(--u)); line-height: 1.6; letter-spacing: -0.025em; color: #f2f2f2; }
+.d-note--tight { line-height: 1.3; letter-spacing: -0.025em; display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+.d-note--20 { font-size: calc(20 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; white-space: nowrap; }
+/* Preview 블록: 피그마 Preview 프레임의 블록 하나하나 (스크롤 시 각각 등장)
+   --x/--y = 페이지 좌표, --w/--bh = 블록 크기. 안쪽 겹침 요소는 블록 대비 % 라 모바일에서도 같은 자리 */
+.pv { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--bh) * var(--u)); overflow: hidden; }
+.pv__base { width: 100%; height: 100%; object-fit: cover; }
+.pv > :not(.pv__base) { position: absolute; }
+/* 호버 교체 (Mumchit 워드마크 · COMPASS 앱 아이콘) */
+.pv__swap { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.pv--hover:hover .pv__swap, .pv--hover.is-on .pv__swap { opacity: 1; }
+/* Typo 컴포넌트 Variant2 (호버 · 클릭) */
+.pv__ov { display: block; background: #f9f7f8; opacity: 0; transition: opacity .3s ease; }
+.pv__ov img { width: 100%; height: auto; }
+.pv__ov--hover:hover, .pv__ov.is-on { opacity: 1; }
+.pv__ov--click { cursor: pointer; }
+.pv__ov--click:focus-visible { outline: 2px solid #6b6e7a; outline-offset: 2px; }
+/* 영상 */
+.pv__video { object-fit: cover; display: block; }
+/* Dr.Martens 인스타그램 이미지 자동 전환 (디졸브 0.3s) */
+.pv__cycle { overflow: hidden; } /* 피그마: 303×406 프레임이 304.7×408 사진을 잘라 냄 (오른쪽·아래는 곧게 잘림) */
+.pv__cycle img { position: absolute; left: 0; top: 0; width: 100.549%; height: 100.48%; border-radius: 8.865% / 6.621%; opacity: 0; /* 사진 모서리 32px (피그마 photo 컴포넌트) */ transition: opacity .3s ease-in-out; }
+.pv__cycle img.is-on { opacity: 1; }
+/* 아이콘 라인 드로잉 */
+.pv__draw svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.pv__sweep {
+  --sweep: 0deg;
+  -webkit-mask: conic-gradient(from 0deg, transparent var(--sweep), #000 var(--sweep));
+          mask: conic-gradient(from 0deg, transparent var(--sweep), #000 var(--sweep));
+  transition: --sweep 1.1s cubic-bezier(.65,0,.35,1);
+}
+.pv__sweep.is-done { --sweep: 360deg; }
+
+/* 배경 물결 · 입자 잔상 (fx.js) — 배경색과 콘텐츠 사이 */
+#fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
+/* ── Next Project (Frame 2147224770, 1920×400) ── */
+.d-next { left: 0; width: 100%; height: calc(400 * var(--u)); }
+.d-next__rule { position: absolute; left: calc(750 * var(--u)); top: 0; width: calc(1110 * var(--u)); height: 1px; background: var(--gray4); }
+.d-next .d-label { position: absolute; left: calc(60 * var(--u)); top: 0; }
+.d-next__link { position: absolute; left: calc(750 * var(--u)); top: calc(40 * var(--u)); width: calc(1140 * var(--u)); height: calc(249 * var(--u)); }
+.d-next__row {
+  position: absolute; left: calc(-1.5 * var(--u)); top: calc(-3.75 * var(--u));
+  width: calc(1141 * var(--u)); height: calc(162 * var(--u));
+  display: flex; justify-content: space-between; align-items: center;
+}
+.d-next__name { font-weight: 500; font-size: calc(120 * var(--u)); line-height: 1.3; letter-spacing: -0.025em; color: #fff; white-space: nowrap; }
+.d-next__arrow { position: relative; width: calc(135 * var(--u)); height: calc(135 * var(--u)); opacity: 0.5; }
+.d-next__arrow img { position: absolute; left: calc(28.13 * var(--u)); top: calc(29.68 * var(--u)); width: calc(77.192 * var(--u)); height: calc(77.192 * var(--u)); }
+/* 피그마 호버(Variant2): 화살표가 선명해지고 위로 정렬 */
+.d-next__link:hover .d-next__row { align-items: flex-start; }
+.d-next__link:hover .d-next__arrow { opacity: 1; }
+.d-next__year, .d-next__cat {
+  position: absolute; top: calc(193 * var(--u));
+  font-size: calc(16 * var(--u)); line-height: 1.6; letter-spacing: -0.025em; color: var(--gray2); white-space: nowrap;
+}
+.d-next__year { left: 0; }
+.d-next__cat { left: calc(117 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+
+/* ───────── 태블릿 · 모바일 (모바일 디자인이 따로 없어 데스크톱 구성을 한 줄 흐름으로 정리) ─────────
+   순서: Back → 대표 이미지 → 제목 → 소개 → 정보 → Visit Website → Preview(설명 → 이미지) → Next Project */
+@media (max-width: 1100px) {
+  .page {
+    width: 100%; height: auto; overflow: visible;
+    display: flex; flex-direction: column; align-items: stretch;
+    padding: 0 20px;
+  }
+  .page > * { position: relative !important; left: auto !important; top: auto !important; width: auto !important; }
+
+  .d-header { display: flex; align-items: center; gap: 28px; height: 64px; margin: 0 -20px; padding: 0 20px; }
+  .d-back { position: static; font-size: 16px; }
+  .d-back__row { height: 22px; }
+  .d-back__chev { height: 18px; }
+  .d-back__chev img { width: 18px; }
+  .d-back:hover .d-back__chev { width: 18px; }
+  .d-back__line { width: 1px; }
+  .d-count { position: static; font-size: 13px; }
+
+  .d-hero { height: auto; margin: 0 -20px; }
+  .d-hero img { height: auto; aspect-ratio: 1860 / 900; object-fit: cover; }
+
+  .d-title { margin-top: 36px; font-size: clamp(36px, 8vw, 64px); white-space: normal; line-height: 1.3; }
+  .d-info { margin-top: 20px; }
+  .d-info__head { height: auto; font-size: clamp(20px, 4.4vw, 30px); line-height: 1.45; }
+  .d-info__body { margin-top: 16px; gap: 12px; font-size: 15px; line-height: 1.6; }
+  .d-info__rule { margin-top: 36px; }
+  .d-meta { flex-wrap: wrap; gap: 28px 40px; margin-top: 24px; }
+  .d-meta__col { width: auto !important; gap: 12px; }
+  .d-meta__label { font-size: 17px; }
+  .d-meta__list { font-size: 14px; gap: 4px; }
+
+  .d-visit { align-self: flex-start; margin-top: 32px; height: 46px; padding: 0 16px; gap: 4px; border-radius: 98px; font-size: 16px; }
+  .d-visit__icon { width: 24px; height: 24px; }
+  .d-visit__icon img { left: 5px; top: 5px; width: 14px; height: 14px; }
+
+  .page > .d-label { margin-top: 72px; font-size: 18px; }
+  .d-note { margin-top: 14px; font-size: 13px; max-width: 520px; }
+  .d-note--tight { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+  .d-note--20 { font-size: 15px; white-space: normal; }
+  .pv { height: auto !important; aspect-ratio: var(--w) / var(--bh); margin: 16px -20px 0; }
+  .page > .d-note + .pv { margin-top: 14px; }
+
+  .d-next { height: auto; margin-top: 80px; padding-bottom: 96px; }
+  .d-next > * { position: static !important; }
+  .d-next__rule { width: auto; margin-bottom: 20px; }
+  .d-next .d-label { font-size: 18px; }
+  .d-next__link {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 24px; row-gap: 8px;
+    width: auto; height: auto; margin-top: 12px;
+  }
+  .d-next__row { position: static; grid-column: 1 / -1; width: auto; height: auto; }
+  .d-next__name { font-size: clamp(40px, 10vw, 72px); white-space: normal; }
+  .d-next__arrow { width: 48px; height: 48px; flex: none; }
+  .d-next__arrow img { left: 10px; top: 10px; width: 28px; height: 28px; }
+  .d-next__year, .d-next__cat { position: static; font-size: 14px; }
+  .d-next__cat { gap: 2px; }
+
+}
